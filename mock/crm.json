@@ -1,0 +1,18 @@
+[
+  {
+    "id": "LD-001",
+    "clientName": "Apex Corp",
+    "projectInterest": "Skyline Tower",
+    "status": "Negotiation",
+    "value": "$15M",
+    "lastContact": "2026-06-01"
+  },
+  {
+    "id": "LD-002",
+    "clientName": "BlueWave Ltd",
+    "projectInterest": "Oceanview Residences",
+    "status": "Closed Won",
+    "value": "$8.5M",
+    "lastContact": "2026-05-20"
+  }
+]

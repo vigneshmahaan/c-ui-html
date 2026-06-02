@@ -1,0 +1,38 @@
+[
+  {
+    "id": "PRJ-001",
+    "name": "Skyline Tower A",
+    "status": "In Progress",
+    "progress": 75,
+    "budget": "$15M",
+    "budgetSpent": "$11.2M",
+    "deadline": "2026-12-15",
+    "client": "Apex Corp",
+    "manager": "Sarah Connor",
+    "engineers": 4
+  },
+  {
+    "id": "PRJ-002",
+    "name": "Oceanview Residences",
+    "status": "Delayed",
+    "progress": 40,
+    "budget": "$8.5M",
+    "budgetSpent": "$4M",
+    "deadline": "2027-03-10",
+    "client": "BlueWave Ltd",
+    "manager": "Mike Ross",
+    "engineers": 2
+  },
+  {
+    "id": "PRJ-003",
+    "name": "TechPark Phase 1",
+    "status": "Planning",
+    "progress": 10,
+    "budget": "$22M",
+    "budgetSpent": "$1.5M",
+    "deadline": "2028-01-20",
+    "client": "Innova Systems",
+    "manager": "Sarah Connor",
+    "engineers": 6
+  }
+]

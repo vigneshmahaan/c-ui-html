@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Construction ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div id="app-container" class="bg-gray-900 justify-center items-center">
+        <!-- Logo Animation Container -->
+        <div class="relative z-10 flex flex-col items-center">
+            <div id="logo-icon" class="w-24 h-24 bg-amber-500 rounded-3xl flex items-center justify-center shadow-[0_0_40px_rgba(245,158,11,0.5)] mb-6 transform scale-0">
+                <i class="fa-solid fa-helmet-safety text-5xl text-white"></i>
+            </div>
+            <h1 id="logo-text" class="text-3xl font-bold text-white tracking-widest opacity-0">
+                SMART<span class="text-amber-500">ERP</span>
+            </h1>
+            <div id="loading-bar" class="w-48 h-1 bg-gray-800 rounded-full mt-8 overflow-hidden opacity-0">
+                <div class="w-full h-full bg-amber-500 transform -translate-x-full" id="loading-progress"></div>
+            </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 -right-20 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 -left-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tl = gsap.timeline({
+                onComplete: () => {
+                    setTimeout(() => window.location.href = "onboarding.html", 500);
+                }
+            });
+
+            tl.to("#logo-icon", { scale: 1, rotation: 360, duration: 1, ease: "back.out(1.5)" })
+              .to("#logo-text", { opacity: 1, y: -10, duration: 0.5, ease: "power2.out" }, "-=0.2")
+              .to("#loading-bar", { opacity: 1, duration: 0.3 })
+              .to("#loading-progress", { x: "0%", duration: 1.5, ease: "power1.inOut" });
+        });
+    </script>
+</body>
+</html>

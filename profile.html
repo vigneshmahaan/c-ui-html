@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Profile - Smart Construction ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+</head>
+<body>
+    <div id="app-container">
+        <!-- Header -->
+        <header class="h-16 bg-white/90 backdrop-blur-md border-b border-gray-100 flex items-center justify-between px-4 z-10 sticky top-0 flex-shrink-0">
+            <h2 class="text-lg font-bold text-gray-900 tracking-tight">Profile</h2>
+            <button class="text-gray-400 hover:text-amber-500"><i class="fa-solid fa-gear text-lg"></i></button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto bg-gray-50 p-4 custom-scrollbar pb-24">
+            
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col items-center mb-6 relative">
+                <img id="profile-avatar" src="" class="w-24 h-24 rounded-full object-cover border-4 border-gray-50 shadow-sm mb-4">
+                <h1 class="text-xl font-bold text-gray-900" id="profile-name">Loading...</h1>
+                <p class="text-xs font-bold text-amber-500 uppercase tracking-wide mt-1" id="profile-role">Loading...</p>
+                <div class="mt-4 flex gap-2">
+                    <button class="bg-gray-900 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-gray-800">Edit Profile</button>
+                    <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-xl text-xs font-bold hover:bg-gray-200">View Public</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-6">
+                <div class="p-4 border-b border-gray-50">
+                    <h3 class="font-bold text-gray-900">Contact Information</h3>
+                </div>
+                <div class="p-4 space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400"><i class="fa-solid fa-envelope"></i></div>
+                        <div><p class="text-[10px] text-gray-500 uppercase font-bold">Email</p><p class="text-sm font-medium text-gray-900" id="profile-email">email@example.com</p></div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400"><i class="fa-solid fa-phone"></i></div>
+                        <div><p class="text-[10px] text-gray-500 uppercase font-bold">Phone</p><p class="text-sm font-medium text-gray-900">+1 (555) 123-4567</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-4 border-b border-gray-50">
+                    <h3 class="font-bold text-gray-900">Preferences</h3>
+                </div>
+                <div class="p-4 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-moon text-gray-400"></i>
+                            <span class="text-sm font-medium text-gray-700">Dark Mode</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" value="" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                        </label>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-bell text-gray-400"></i>
+                            <span class="text-sm font-medium text-gray-700">Push Notifications</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" value="" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <button onclick="auth.logout()" class="w-full bg-red-50 text-red-600 font-bold py-3 rounded-xl border border-red-100 hover:bg-red-100 transition-colors">Sign Out</button>
+            </div>
+
+        </main>
+
+        <nav id="bottom-nav" class="fixed bottom-0 w-full sm:absolute bg-white z-20"></nav>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const session = auth.getSession();
+            if(session) {
+                document.getElementById('profile-name').innerText = session.name;
+                document.getElementById('profile-role').innerText = session.role;
+                document.getElementById('profile-email').innerText = session.email;
+                document.getElementById('profile-avatar').src = session.avatar;
+            }
+        });
+    </script>
+</body>
+</html>

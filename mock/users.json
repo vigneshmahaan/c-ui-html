@@ -1,0 +1,23 @@
+[
+  {
+    "id": "USR-001",
+    "name": "Sarah Connor",
+    "role": "pm",
+    "portal": "company",
+    "avatar": "https://ui-avatars.com/api/?name=Sarah+Connor&background=F59E0B&color=fff"
+  },
+  {
+    "id": "USR-002",
+    "name": "Mr. Anderson",
+    "role": "client",
+    "portal": "client",
+    "avatar": "https://ui-avatars.com/api/?name=Mr+Anderson&background=3B82F6&color=fff"
+  },
+  {
+    "id": "USR-003",
+    "name": "John Builder",
+    "role": "vendor",
+    "portal": "vendor",
+    "avatar": "https://ui-avatars.com/api/?name=John+Builder&background=10B981&color=fff"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "TSK-101",
+    "projectId": "PRJ-001",
+    "title": "Foundation Concrete Pouring",
+    "status": "todo",
+    "priority": "High",
+    "assignee": "Eng. Raj",
+    "dueDate": "2026-06-10"
+  },
+  {
+    "id": "TSK-102",
+    "projectId": "PRJ-001",
+    "title": "Structural Steel Delivery",
+    "status": "in_progress",
+    "priority": "Medium",
+    "assignee": "Logistics Team",
+    "dueDate": "2026-06-05"
+  },
+  {
+    "id": "TSK-103",
+    "projectId": "PRJ-001",
+    "title": "Site Safety Inspection",
+    "status": "done",
+    "priority": "High",
+    "assignee": "Safety Officer",
+    "dueDate": "2026-06-01"
+  }
+]

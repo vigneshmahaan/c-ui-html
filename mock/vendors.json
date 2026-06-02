@@ -1,0 +1,18 @@
+[
+  {
+    "id": "VEN-001",
+    "name": "SteelWorks Inc",
+    "type": "Material Supplier",
+    "status": "Active",
+    "rating": 4.8,
+    "lastDelivery": "2026-05-28"
+  },
+  {
+    "id": "VEN-002",
+    "name": "BuildQuip Rentals",
+    "type": "Equipment",
+    "status": "Pending Review",
+    "rating": 3.9,
+    "lastDelivery": "2026-05-15"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "employeeId": "EMP-101",
+    "name": "Ravi Kumar",
+    "role": "Site Engineer",
+    "status": "Present",
+    "checkIn": "08:00 AM",
+    "checkOut": "05:00 PM",
+    "overtime": "1h"
+  },
+  {
+    "employeeId": "EMP-102",
+    "name": "Sita Ram",
+    "role": "Safety Officer",
+    "status": "Absent",
+    "checkIn": "-",
+    "checkOut": "-",
+    "overtime": "0h"
+  }
+]

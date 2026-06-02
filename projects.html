@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Projects - Smart Construction ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+</head>
+<body>
+    <div id="app-container">
+        <!-- Header -->
+        <header class="h-16 bg-white/90 backdrop-blur-md border-b border-gray-100 flex items-center justify-between px-4 z-10 sticky top-0 flex-shrink-0">
+            <h2 class="text-lg font-bold text-gray-900 tracking-tight">Projects</h2>
+            <div class="flex items-center gap-4">
+                <button class="text-gray-400 hover:text-amber-500 transition-colors relative"><i class="fa-solid fa-search text-lg"></i></button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto bg-gray-50 p-4 custom-scrollbar page-transition pb-24">
+            
+            <!-- Filters -->
+            <div class="flex gap-2 overflow-x-auto pb-4 custom-scrollbar mb-2">
+                <button class="bg-gray-900 text-white px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap">All</button>
+                <button class="bg-white border border-gray-200 text-gray-600 px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap">In Progress</button>
+                <button class="bg-white border border-gray-200 text-gray-600 px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap">Completed</button>
+            </div>
+
+            <!-- Projects List -->
+            <div id="projects-grid" class="space-y-4">
+                <!-- Injected via JS -->
+            </div>
+        </main>
+
+        <nav id="bottom-nav" class="fixed bottom-0 w-full sm:absolute bg-white z-20"></nav>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const projects = await fetchMockData('projects');
+            const grid = document.getElementById('projects-grid');
+            
+            if (projects) {
+                let html = '';
+                projects.forEach(p => {
+                    const statusColor = p.status === 'In Progress' ? 'blue' : (p.status === 'Delayed' ? 'red' : 'amber');
+                    html += `
+                        <a href="project-details.html?id=${p.id}" class="block bg-white rounded-2xl p-5 shadow-sm border border-gray-100 relative overflow-hidden group">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-${statusColor}-500/10 rounded-bl-full -z-10"></div>
+                            
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h3 class="text-md font-bold text-gray-900">${p.name}</h3>
+                                    <p class="text-xs text-gray-500 mt-0.5"><i class="fa-regular fa-building mr-1"></i> ${p.client}</p>
+                                </div>
+                                <span class="bg-${statusColor}-100 text-${statusColor}-700 px-2 py-1 rounded text-[10px] font-bold whitespace-nowrap">${p.status}</span>
+                            </div>
+
+                            <div class="mt-4 mb-3">
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-gray-700">Progress</span>
+                                    <span class="font-bold text-gray-900">${p.progress}%</span>
+                                </div>
+                                <div class="w-full bg-gray-100 rounded-full h-1.5">
+                                    <div class="bg-amber-500 h-1.5 rounded-full" style="width: ${p.progress}%"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between border-t border-gray-50 pt-3 mt-3">
+                                <div>
+                                    <p class="text-[10px] text-gray-400 uppercase tracking-wide">Budget Spent</p>
+                                    <p class="text-xs font-bold text-gray-900">${p.budgetSpent} / ${p.budget}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[10px] text-gray-400 uppercase tracking-wide">Deadline</p>
+                                    <p class="text-xs font-bold text-gray-900">${p.deadline}</p>
+                                </div>
+                            </div>
+                        </a>
+                    `;
+                });
+                grid.innerHTML = html;
+            }
+        });
+    </script>
+</body>
+</html>

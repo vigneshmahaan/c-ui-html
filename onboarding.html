@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Onboarding - Smart Construction ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div id="app-container" class="bg-white flex flex-col items-center justify-between p-6">
+        <div class="w-full flex justify-end pt-4">
+            <a href="portal-selection.html" class="text-gray-400 font-medium text-sm hover:text-gray-600 transition-colors">Skip</a>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center justify-center w-full relative">
+            <div id="slide-container" class="w-full text-center px-4 relative overflow-hidden h-72">
+                <!-- Slides will be injected here -->
+            </div>
+
+            <!-- Pagination Dots -->
+            <div class="flex gap-2 mt-8" id="dots-container"></div>
+        </div>
+
+        <div class="w-full pb-8 pt-4">
+            <button id="next-btn" class="w-full bg-amber-500 text-gray-900 font-bold text-lg py-4 rounded-xl shadow-[0_10px_30px_-10px_rgba(245,158,11,0.5)] hover:bg-amber-400 hover:shadow-[0_15px_40px_-10px_rgba(245,158,11,0.6)] transition-all transform hover:-translate-y-1">
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const slides = [
+            { icon: "fa-helmet-safety", title: "Smart Project Management", text: "Track progress, milestones, and workforce in real-time." },
+            { icon: "fa-bars-progress", title: "Agile Task Kanban", text: "Organize and assign tasks effortlessly with drag-and-drop." },
+            { icon: "fa-qrcode", title: "QR Inspections", text: "Verify site safety and material drops instantly via QR scans." },
+            { icon: "fa-handshake", title: "Unified Portals", text: "Connect PMs, Engineers, Clients, and Vendors in one place." }
+        ];
+
+        let currentSlide = 0;
+        const slideContainer = document.getElementById('slide-container');
+        const dotsContainer = document.getElementById('dots-container');
+
+        function renderSlide(index, direction = 1) {
+            slideContainer.innerHTML = `
+                <div class="slide-item absolute inset-0 flex flex-col items-center justify-center">
+                    <div class="w-32 h-32 bg-gray-50 rounded-full flex items-center justify-center mb-6 shadow-inner relative overflow-hidden">
+                        <div class="absolute inset-0 bg-amber-500/10"></div>
+                        <i class="fa-solid ${slides[index].icon} text-5xl text-amber-500 relative z-10"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-3">${slides[index].title}</h2>
+                    <p class="text-gray-500 text-sm leading-relaxed">${slides[index].text}</p>
+                </div>
+            `;
+            gsap.fromTo('.slide-item', { x: 50 * direction, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" });
+            updateDots(index);
+        }
+
+        function updateDots(index) {
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === index ? 'bg-amber-500 w-6' : 'bg-gray-200'}`;
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                renderSlide(currentSlide, 1);
+            } else {
+                gsap.to('#app-container', { opacity: 0, scale: 0.95, duration: 0.3, onComplete: () => window.location.href = 'portal-selection.html' });
+            }
+        });
+
+        renderSlide(0);
+    </script>
+</body>
+</html>
